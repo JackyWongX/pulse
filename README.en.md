@@ -12,6 +12,17 @@ A file manager for Windows with multiple panes and saved workspaces, indexed and
 
 ![Pulse in dark theme with the photo wall](docs/images/1.0.59/hero.png)
 
+## Customizations relative to the upstream project
+
+The differences below are based on this repository's `upstream/main` branch ([jimmgreen/pulse](https://github.com/jimmgreen/pulse)); after syncing upstream, Git's actual diff is authoritative.
+
+- **Collapsible toolbar and pane headers**: a new toggle can reduce toolbar and pane-header height, with responsive adjustments for narrow windows, address and refresh controls, and pane hit areas.
+- **Hex input for custom accent colors**: enter `#RRGGBB` directly, apply with Enter, cancel with Esc or clicking away, and receive an inline feedback state for invalid values.
+- **More consistent external-folder and workspace routing**: folders opened by another app now open in a new tab in the main window; the workspace “new window” action follows the same tab-opening behavior to reduce duplicate windows and focus switching.
+- **More stable tabs and window restoration**: improved tab sizing and overflow in narrow layouts, active-tab accent styling, title alignment and close controls; tray restoration actively brings the main window forward, and restored tabs preserve groups and activation state.
+- **A true 100% wallpaper transparency setting**: the interface-transparency range now extends from 0 to 100; at 100, title, pane and card scrims disappear so the wallpaper is fully visible. The existing 25/50/75 appearances remain compatible, and a fix keeps the window opaque so 100% transparency does not expose the desktop.
+- **Regression coverage for fork-specific behavior**: added or expanded targeted tests for layer alpha, window materials, search switching, preference persistence and tab restoration, plus a script entry for syncing upstream and building the Windows installer.
+
 ## Turn your go-to folders into a workspace
 
 - **Multiple panes, not just multiple windows**: side-by-side, stacked, three-pane, four-pane and column browsing. Each tab keeps its folder combination and layout; drag panes to swap their positions.
